@@ -14,6 +14,8 @@ int main(void)
     // get the score for the words
     int p1_score = get_score(p1_word);
     int p2_score = get_score(p2_word);
+    printf("p1_score: %i\n", p1_score);
+    printf("p2_score: %i\n", p2_score);
 
     // Evaluate the score
 }
@@ -26,10 +28,12 @@ int get_score(string word)
         1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10 // N - Z
     };
 
+    int total_score = 0;
     for (int i = 0, length = strlen(word); i < length; i++)
     {
         // convert uppercase letter to 0-based alphabetic index (A = 0, B = 1 ..)
         int index = toupper(word[i]) - 'A';
-        printf("letter: %c,     index: %i\n", word[i], index);
+        total_score += LETTERS_POINTS[index];
     }
+    return total_score;
 }
