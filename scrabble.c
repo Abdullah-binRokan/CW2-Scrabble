@@ -3,8 +3,9 @@
 
 int main(void)
 {
-    // Prompt a word for player 1
-    // Prompt a word for player 2
+    // Prompt words for player 1 and player 2
+    string p1_word = get_string("Player 1: ");
+    string p2_word = get_string("Player 2: ");
 
     // get the score for the words
 
