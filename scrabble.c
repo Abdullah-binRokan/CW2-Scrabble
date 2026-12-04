@@ -4,6 +4,7 @@
 #include <string.h>
 
 int get_score(string word);
+void get_result(int score1, int score2);
 
 int main(void)
 {
@@ -14,10 +15,9 @@ int main(void)
     // get the score for the words
     int p1_score = get_score(p1_word);
     int p2_score = get_score(p2_word);
-    printf("p1_score: %i\n", p1_score);
-    printf("p2_score: %i\n", p2_score);
 
-    // Evaluate the score
+    // Evaluate the game result
+    get_result(p1_score, p2_score);
 }
 
 int get_score(string word)
@@ -36,4 +36,20 @@ int get_score(string word)
         total_score += LETTERS_POINTS[index];
     }
     return total_score;
+}
+
+void get_result(int score1, int score2)
+{
+    if (score1 > score2)
+    {
+        printf("Player 1 wins!\n");
+    }
+    else if (score2 < score1)
+    {
+        printf("Player 2 wins!\n");
+    }
+    else
+    {
+        printf("Tie!\n");
+    }
 }
