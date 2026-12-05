@@ -23,7 +23,7 @@ int main(void)
 int get_score(string word)
 {
     // Initilize array of alphabet letters points from A to Z
-    const int LETTERS_POINTS[26] =  {
+    const int LETTERS_POINTS[26] = {
         1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, // A - M
         1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10 // N - Z
     };
@@ -31,6 +31,11 @@ int get_score(string word)
     int total_score = 0;
     for (int i = 0, length = strlen(word); i < length; i++)
     {
+        // Skip non-alphabitc characters
+        if (!isalpha(word[i]))
+        {
+            continue;
+        }
         // convert uppercase letter to 0-based alphabetic index (A = 0, B = 1 ..)
         int index = toupper(word[i]) - 'A';
         total_score += LETTERS_POINTS[index];
